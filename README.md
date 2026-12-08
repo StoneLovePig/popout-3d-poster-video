@@ -12,7 +12,7 @@
 
 | 定稿海报 | 视频首帧（空白海报） |
 |---|---|
-| ![海报](examples/aping-ai/poster-thumb.jpg) | ![首帧](examples/aping-ai/first-frame.jpg) |
+| ![海报](examples/aping-ai/poster-thumb.jpg) | ![首帧](examples/aping-ai/first-frame-thumb.jpg) |
 
 5 秒动态海报（点击看原片）：
 
