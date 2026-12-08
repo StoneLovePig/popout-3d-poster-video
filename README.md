@@ -40,8 +40,9 @@
 
 ```text
 popout-3d-poster-video/
-├── SKILL.md                  全流程与硬约束（六步、视频确认流程、完成判据）
+├── SKILL.md                  全流程与硬约束（依赖工具表、六步、视频确认流程、完成判据）
 ├── references/
+│   ├── tools.md              各环节首选工具、关键参数与替换/降级方案
 │   ├── prompts.md            四段可直接复用的 prompt：海报 brief / 擦字拿底图 / 空白首帧 / 图生视频
 │   ├── pitfalls.md           「用户抱怨 → 根因 → 该怎么写」对照表
 │   └── video-flow.md         视频参数展示、额度预估、确认、派发的具体步骤
@@ -67,6 +68,18 @@ scripts/typeset_title.sh --plate 底图.png --out 成品.png \
 ```
 
 `--parts` 用 `|` 分段，中英文自动配字体并等高；`--orange` 让某一段用产品同色渐变；整行超出 92% 画宽会自动等比缩小。
+
+## 用到的工具与替代方案
+
+| 环节 | 首选 | 可替换 |
+|---|---|---|
+| 抠图 | mediakit-cli 去背景（scene=general / product） | 即梦或豆包内置抠图、ImageMagick 近似色抠图、remove.bg |
+| 生图 | `image_edit`（seedream_5.0_pro，带参考图保一致性） | `seedream_5.0_flash`（更快更省）、`seedream_4.5`；纯文生图用 `image_gen`；第三方即梦 / SD / MJ |
+| 视频 | `image_to_video`（seedance_2.0_fast，5 秒，首帧＋尾帧） | `seedance_2.0` / `2.5`（会员模型、消耗更高）；第三方即梦、剪映、可灵、Runway |
+| 额度与确认 | `video_token_compute` → `interaction_ask` | — |
+| 排版 / 转码 | ImageMagick 7、ffmpeg | Pillow、HTML 截图、sips |
+
+细节、参数写法和降级路径见 [references/tools.md](popout-3d-poster-video/references/tools.md)。
 
 ## 注意
 

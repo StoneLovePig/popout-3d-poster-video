@@ -10,6 +10,24 @@ description: 把「一张人物图 + 一张产品/机器人/吉祥物图」做�
 - 一张人物/角色素材图（最好同底色），一张产品/机器人/玩偶素材图。
 - 用户给的版式诉求：大标题文案、副标题或角落小字、人物与产品的动作关系。
 
+## 依赖工具（缺一个都要先看替换方案）
+
+| 环节 | 首选工具 | 关键参数 |
+|---|---|---|
+| 抠图 | `mediakit-cli image remove-image-background` | `--image-url`（可传本地路径）、`--scene general|product`、`--need-crop-background=true` |
+| 生图（保角色/产品一致） | `image_edit` | `model_version=seedream_5.0_pro`、1536×2048（3:4）、参考图放透明底母版 |
+| 生图（纯文生图） | `image_gen` | 同比例与文字规则 |
+| 图生视频 | `image_to_video` | `seedance_2.0_fast`、`duration="5"`、`ratio="3:4"`、参考图顺序＝首帧→定稿 |
+| 额度预估 | `video_token_compute` | `duration`、`model_version`、`resolution` |
+| 生成确认 | `interaction_ask` | 封闭单选「确认生成 / 暂不生成」 |
+| 本地图转 URL | `FileBatchUpload` | 工具只收 URL 时使用 |
+| 交付 | RichMediaCard | 图片与视频都用它，不用 Markdown 图片语法或裸链接 |
+| 排版 / 转码 | `magick`（ImageMagick 7）、`ffmpeg` | 标题重排、缩略图、h264 转码 |
+
+**替换与降级**（换模型、缺工具、第三方工具怎么接）见 [references/tools.md](references/tools.md)：生图可降 `seedream_5.0_flash` / `seedream_4.5`，视频可换 `seedance_2.0` / `2.5`（会员模型、消耗更高，须用户明确指定）或即梦、剪映、可灵等第三方；排版可换 Pillow 或 HTML 截图。
+
+调用前用 `tool_search` 核对真实 schema，不要凭记忆写参数名；模型标识与返回字段以工具实际返回为准。
+
 ## 全流程
 
 1. **抠图**：两张素材各自去背景，得到透明底母版（人物 `scene=general`，产品 `scene=product`）。用 `mediakit-cli image remove-image-background`，本地路径可直接作 `--image-url`；`--need-crop-background=true` 会裁到主体边界。抠完必须目检：无残缺、无原底色描边。
