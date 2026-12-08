@@ -6,6 +6,20 @@
 
 适用于盲盒 IP、品牌吉祥物、产品玩偶、AI 机器人等需要冲击力主视觉的场合；也用于修 AI 生图最容易翻车的两件事：中文「和」被做得比英文字母小一号、整行大标题被画框裁掉一截。
 
+## 案例展示
+
+**APING 和 AI** —— 二头身 3D 人物 × 橙色 AI 机器人玩偶，真实城市户外背景，裸眼 3D 出屏。
+
+| 定稿海报 | 视频首帧（空白海报） |
+|---|---|
+| ![海报](examples/aping-ai/poster-thumb.jpg) | ![首帧](examples/aping-ai/first-frame.jpg) |
+
+5 秒动态海报（点击看原片）：
+
+[![5 秒动态海报](examples/aping-ai/preview.gif)](examples/aping-ai/aping-ai.mp4)
+
+完整案例记录见 [examples/aping-ai/case.md](examples/aping-ai/case.md)。
+
 ## 安装
 
 把 `popout-3d-poster-video/` 整个文件夹放进你的 agent 技能目录即可，例如：
@@ -32,6 +46,8 @@ popout-3d-poster-video/
 └── scripts/
     └── typeset_title.sh      中文英文混排标题按统一字高重排
 ```
+
+仓库根目录的 `examples/` 放案例素材，当前为 `examples/aping-ai/`。
 
 ## 核心手法
 
