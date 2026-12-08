@@ -1,5 +1,7 @@
 # popout-3d-poster-video
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 一句话：**两张图 → 一张裸眼 3D「冲出画面」商业海报 → 一条 5 秒动态海报视频。**
 
 给人物/吉祥物 + 产品/机器人/玩偶两张素材，就能产出竖版 3:4、强透视出屏感、带统一大标题的海报，并把定稿海报变成「空白首帧入场 → 主体推向镜头 → 定格」的短视频。
